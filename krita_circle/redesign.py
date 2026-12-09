@@ -155,19 +155,24 @@ class Redesign(Extension):
     # QStatusBar::reformat() always adds 3px above and 2px below its row.
     # 18px was too tight for Krita's default status font (the descenders of
     # "g", "度" were cut), so the row gets 20px.
-    STATUS_BAR_HEIGHT = 25
+    # Minimum row height; the real row grows with the UI font so a larger
+    # font size cannot push descenders outside the bar.
     STATUS_ROW_HEIGHT = 20
+    # QStatusBar::reformat() adds a fixed 3px above and 2px below the row.
+    STATUS_BAR_PADDING = 5
 
     def _compactStatusBar(self, bar):
-        """Pin the bar to 23px and make every child fit in the 18px row.
+        """Pin the bar to a compact height that still fits its font.
 
         Capping the bar alone clips whatever is taller than the row, so the
         children are capped as well: Krita's squeezed labels report a 26px
         minimum while drawing ~11px of text, and the rotation gauge pins
         itself to 21px.
         """
-        row = self.STATUS_ROW_HEIGHT
         try:
+            # 17px metrics at the default font give 20px, i.e. the measured
+            # minimum; a larger UI font grows the row instead of clipping.
+            row = max(self.STATUS_ROW_HEIGHT, bar.fontMetrics().height() + 3)
             bar.setContentsMargins(0, 0, 0, 0)
             bar.setSizeGripEnabled(False)
             layout = bar.layout()
@@ -186,7 +191,7 @@ class Redesign(Extension):
                         child.setMaximumHeight(row)
                 except (RuntimeError, AttributeError):
                     continue
-            bar.setMaximumHeight(self.STATUS_BAR_HEIGHT)
+            bar.setMaximumHeight(row + self.STATUS_BAR_PADDING)
         except (RuntimeError, AttributeError):
             pass
 
