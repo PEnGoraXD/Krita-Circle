@@ -941,10 +941,11 @@ def buildFlatTheme():
     flat_status_bar_style = f"""
         QStatusBar {{ 
             background-color: #{background}; 
-            max-height: 28px;
             padding: 0px;
+            margin: 0px;
             border: none;
         }}
+        QStatusBar::item {{ border: none; }}
         QStatusBar QLabel, QStatusBar QPushButton, QStatusBar QToolButton {{
             font-size: 11px;
             margin: 0px;
@@ -953,7 +954,7 @@ def buildFlatTheme():
         }}
         QStatusBar KisAngleSelector, QStatusBar KisAngleGauge, QStatusBar QDial {{
             margin: 0px;
-            padding: 0px 4px;
+            padding: 0px 3px;
             border: none;
         }}
     """

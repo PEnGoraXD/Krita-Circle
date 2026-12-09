@@ -151,6 +151,19 @@ class Redesign(Extension):
                 pass
 
     # -------------------------------------------------------------- status bar
+    def _tuneStatusBar(self, bar):
+        """Keep the status bar short without pinning a pixel height.
+
+        The height is derived from the bar's own font metrics, so it follows
+        the display scale factor and the user's font size instead of assuming
+        a 100 % / default-font desktop.
+        """
+        try:
+            metrics = bar.fontMetrics()
+            bar.setMaximumHeight(metrics.height() + 10)
+        except (RuntimeError, AttributeError):
+            pass
+
     def updateDocEditTime(self):
         try:
             if not self.statusTimeLabel:
@@ -244,6 +257,8 @@ class Redesign(Extension):
         qwin = window.qwindow()
 
         statusBar = qwin.statusBar()
+        if statusBar:
+            self._tuneStatusBar(statusBar)
         if statusBar and (self.statusTimeLabel is None
                           or isDeleted(self.statusTimeLabel)
                           or self._status_parent_id != id(qwin)):
@@ -408,6 +423,10 @@ class Redesign(Extension):
         self._style_retries = 0
         variables.load_theme_from_palette()
         self.rebuildStyleSheet(qwin)
+        try:
+            self._tuneStatusBar(qwin.statusBar())
+        except (RuntimeError, AttributeError):
+            pass
         self._applyDockerLock(qwin)
 
     def _installSliderRounding(self):
