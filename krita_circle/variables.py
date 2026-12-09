@@ -953,8 +953,9 @@ def buildFlatTheme():
             border: none;
         }}
         QStatusBar KisAngleSelector, QStatusBar KisAngleGauge, QStatusBar QDial {{
+            font-size: 10px;
             margin: 0px;
-            padding: 0px 3px;
+            padding: 0px 2px;
             border: none;
         }}
     """

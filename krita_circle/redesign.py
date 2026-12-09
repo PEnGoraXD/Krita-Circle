@@ -160,7 +160,9 @@ class Redesign(Extension):
         """
         try:
             metrics = bar.fontMetrics()
-            bar.setMaximumHeight(metrics.height() + 10)
+            # +6 keeps a 1px breathing room around the tallest child (the
+            # rotation widget) at the default font size.
+            bar.setMaximumHeight(metrics.height() + 6)
         except (RuntimeError, AttributeError):
             pass
 
