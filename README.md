@@ -13,6 +13,16 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.42（代码审查修复）
+
+- `createActions` 里第二次调用 `window.qwindow()` 绕过了异常守卫，删掉重复调用。
+- 设置窗口读取 `nuOpacity` 时加 `try/except`，设置值被改坏也不会导致窗口打不开。
+- 真正的 `QCheckBox` 补上对勾：`:checked` 使用 `check_on.svg`，不再只是个实心方块
+  （此前的修复只覆盖了列表项的勾选指示器）。
+- 删除从未被读取的死代码：`font_size`、`flat_tool_button_style`、
+  `flat_push_button_style`、`flat_toolbox_style`、`docker_title_style`、
+  `enable_focus_highlight`，以及 `apply_style_settings` 的 `title_style`/`focus_hl` 参数。
+
 ## 1.3.41（状态栏行高改为随字体缩放）
 
 - 行高不再写死 20px：`row = max(20, fontMetrics().height() + 3)`，

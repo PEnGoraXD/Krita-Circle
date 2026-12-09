@@ -285,7 +285,6 @@ class Redesign(Extension):
         except (RuntimeError, AttributeError):
             # Window already gone; Krita will call us again for the live one.
             return
-        qwin = window.qwindow()
 
         statusBar = qwin.statusBar()
         if statusBar:

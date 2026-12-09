@@ -28,7 +28,10 @@ class MorandiSettingsDialog(QDialog):
 
         self.radius_preset = Application.readSetting("Redesign", "radiusPreset", "标准极简 (8px)")
         self.scrollbar_preset = Application.readSetting("Redesign", "scrollbarPreset", "极细 Slim (6px)")
-        self.nu_opacity = int(Application.readSetting("Redesign", "nuOpacity", "90"))
+        try:
+            self.nu_opacity = int(Application.readSetting("Redesign", "nuOpacity", "90"))
+        except (TypeError, ValueError):
+            self.nu_opacity = 90
         self.user_qss = Application.readSetting("Redesign", "customQSS", "")
 
         self.init_ui()

@@ -39,7 +39,6 @@ active_text_color = MORANDI["active_text"]
 # UI tweak variables
 border_radius = 8
 scrollbar_width = 6
-font_size = 0  # 0 means default
 nu_opacity = 90  # 50 - 100%
 
 small_tab_size = 14
@@ -58,8 +57,6 @@ SCROLLBAR_PRESETS = {
     "隐藏 Hidden (0px)": 0,
 }
 
-docker_title_style = "minimalist"  # minimalist, hidden, pill
-enable_focus_highlight = True
 enable_rounded_rows = True
 custom_qss = ""
 
@@ -71,13 +68,10 @@ flat_tab_big_style = ""
 flat_tab_small_style = ""
 flat_main_window_style = ""
 flat_button_style = ""
-flat_tool_button_style = ""
-flat_push_button_style = ""
 flat_dock_style = ""
 flat_toolbar_style = ""
 flat_menu_bar_style = ""
 flat_combo_box_style = ""
-flat_toolbox_style = ""
 flat_status_bar_style = ""
 flat_tree_view_style = ""
 flat_overview_docker_style = ""
@@ -264,18 +258,15 @@ def load_theme_from_palette(palette=None):
     return True
 
 
-def apply_style_settings(radius=8, scrollbar=6, opacity=90,
-                         title_style="minimalist", focus_hl=True, user_qss_text="",
+def apply_style_settings(radius=8, scrollbar=6, opacity=90, user_qss_text="",
                          rounded_rows=True):
     """Apply colour-independent UI options and rebuild the generated QSS."""
     global border_radius, scrollbar_width, nu_opacity
-    global docker_title_style, enable_focus_highlight, enable_rounded_rows, custom_qss
+    global enable_rounded_rows, custom_qss
 
     border_radius = max(0, int(radius))
     scrollbar_width = max(0, int(scrollbar))
     nu_opacity = max(0, min(100, int(opacity)))
-    docker_title_style = str(title_style or "minimalist")
-    enable_focus_highlight = bool(focus_hl)
     enable_rounded_rows = bool(rounded_rows)
     custom_qss = str(user_qss_text or "")
     buildFlatTheme()
@@ -291,7 +282,7 @@ def buildFlatTheme():
     global scrollbar_css, flat_tab_base_style, flat_tab_big_style, flat_tab_small_style
     global flat_main_window_style, flat_button_style, flat_dock_style
     global flat_toolbar_style, flat_menu_bar_style, flat_combo_box_style
-    global flat_toolbox_style, flat_status_bar_style, flat_tree_view_style
+    global flat_status_bar_style, flat_tree_view_style
     global flat_overview_docker_style, nu_toolbox_style, nu_toggle_button_style
     global nu_tool_options_style, small_tab_style, custom_qss_style
     global canvas_sync_style, flat_layer_docker_style, timeline_exempt_style
@@ -677,7 +668,12 @@ def buildFlatTheme():
         QCheckBox::indicator:hover, QRadioButton::indicator:hover {{
             border: 1px solid #{highlight};
         }}
-        QCheckBox::indicator:checked, QRadioButton::indicator:checked {{
+        QCheckBox::indicator:checked {{
+            image: url({p_check_on});
+            background-color: transparent;
+            border: none;
+        }}
+        QRadioButton::indicator:checked {{
             background-color: #{highlight};
             border: 1px solid #{highlight};
         }}
@@ -935,8 +931,6 @@ def buildFlatTheme():
             color: #{background};
         }}
     """
-
-    flat_toolbox_style = "* > QToolButton { border: none; background: transparent; }"
 
     flat_status_bar_style = f"""
         QStatusBar {{ 
