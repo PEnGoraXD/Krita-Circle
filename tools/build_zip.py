@@ -13,7 +13,7 @@ from pathlib import Path
 import zipfile
 
 # Keep in sync with krita_circle/Manual.html and INSTALL_README.txt.
-VERSION = "1.3.38"
+VERSION = "1.3.39"
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "dist"
