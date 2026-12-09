@@ -152,6 +152,23 @@ class Redesign(Extension):
                 pass
 
     # -------------------------------------------------------------- status bar
+    def _compactStatusBar(self, bar):
+        """Strip the margins QStatusBar adds around its children.
+
+        The bar is sized by its tallest child (the rotation widget), so every
+        pixel of layout margin around it is pure height. Nothing is capped
+        here, so text can never be clipped.
+        """
+        try:
+            bar.setContentsMargins(0, 0, 0, 0)
+            bar.setSizeGripEnabled(False)
+            layout = bar.layout()
+            if layout is not None:
+                layout.setContentsMargins(0, 0, 0, 0)
+                layout.setSpacing(6)
+        except (RuntimeError, AttributeError):
+            pass
+
     def updateDocEditTime(self):
         try:
             if not self.statusTimeLabel:
@@ -245,6 +262,8 @@ class Redesign(Extension):
         qwin = window.qwindow()
 
         statusBar = qwin.statusBar()
+        if statusBar:
+            self._compactStatusBar(statusBar)
         if statusBar and (self.statusTimeLabel is None
                           or isDeleted(self.statusTimeLabel)
                           or self._status_parent_id != id(qwin)):

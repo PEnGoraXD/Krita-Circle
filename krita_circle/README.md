@@ -13,6 +13,14 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.35（去掉状态栏自带的布局边距）
+
+- 1.3.34 去掉高度上限后底栏反而变成 31px：多出来的是 QStatusBar 自己的
+  布局边距（内容 21px + 上下各 5px）。现在用 `setContentsMargins(0,0,0,0)`
+  和 `layout().setContentsMargins(0,0,0,0)` 清掉，并关闭 size grip。
+- 旋转控件高度收到 18px（10px 字号仍放得下）。
+- 依旧不设高度上限，所以不会裁字。
+
 ## 1.3.34（底栏改为内容自适应，去掉高度猜测）
 
 - 不再给状态栏设 `setMaximumHeight()`：高度由内容自己决定，

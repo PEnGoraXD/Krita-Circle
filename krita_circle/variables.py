@@ -954,6 +954,8 @@ def buildFlatTheme():
         }}
         QStatusBar KisAngleSelector, QStatusBar KisAngleGauge, QStatusBar QDial {{
             font-size: 10px;
+            min-height: 18px;
+            max-height: 18px;
             margin: 0px;
             padding: 0px 2px;
             border: none;
