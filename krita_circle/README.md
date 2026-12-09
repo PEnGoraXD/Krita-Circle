@@ -13,6 +13,16 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.37（按实测数据压缩底栏）
+
+- 实测：状态栏高度 = 最高子控件的 `min(smartMinSize, maximumHeight)` + 5px
+  （Qt 的 `QStatusBar::reformat()` 固定加 3px 顶 + 2px 底）。
+- 撑高的是 Krita 的两个 `KSqueezedTextLabel`（`statsBarStatusLabel` /
+  `statsBarProfileLabel`）：它们声明的 `minimumSizeHint` 是 26px，而实际文字只有 11px。
+  现在把这两个标签和进度条截到 18px（只截控件高度，不截整条状态栏），
+  整条高度随之下到 26px，旋转表盘（21px）保持完整、不被裁。
+- 移除 1.3.36 的探针。
+
 ## 1.3.36（状态栏高度探针）
 
 - 临时：启动 2.5 秒后把状态栏每个子控件的 class/height/sizeHint/minimumSizeHint/

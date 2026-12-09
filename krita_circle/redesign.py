@@ -31,7 +31,6 @@ from .settings_dialog import MorandiSettingsDialog
 from .slider_fix import SliderRounder
 from .layer_rows import RoundedRowDelegate
 import xml.etree.ElementTree as ET
-import os
 import weakref
 
 # Delay before the (expensive) application-wide stylesheet is installed, so
@@ -153,31 +152,6 @@ class Redesign(Extension):
                 pass
 
     # -------------------------------------------------------------- status bar
-    def _dumpStatusBar(self, bar):
-        """Temporary: record what the status bar is made of."""
-        try:
-            path = os.path.join(os.environ.get("TEMP", "."), "circle_bar.txt")
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write("bar h=%d sizeHint=%d minHint=%d fm=%d maxH=%d\n" % (
-                    bar.height(), bar.sizeHint().height(),
-                    bar.minimumSizeHint().height(), bar.fontMetrics().height(),
-                    bar.maximumHeight()))
-                metrics = bar.fontMetrics()
-                fh.write("bar fontMetrics height=%d\n" % metrics.height())
-                for w in bar.findChildren(QWidget):
-                    if w is bar:
-                        continue
-                    try:
-                        fh.write("%-28s h=%3d hint=%3d minHint=%3d minH=%3d maxH=%3d name=%r\n" % (
-                            w.metaObject().className(), w.height(),
-                            w.sizeHint().height(), w.minimumSizeHint().height(),
-                            w.minimumHeight(), w.maximumHeight(),
-                            w.objectName()))
-                    except (RuntimeError, AttributeError):
-                        continue
-        except OSError:
-            pass
-
     def _compactStatusBar(self, bar):
         """Strip the margins QStatusBar adds around its children.
 
@@ -192,6 +166,18 @@ class Redesign(Extension):
             if layout is not None:
                 layout.setContentsMargins(0, 0, 0, 0)
                 layout.setSpacing(6)
+            # QStatusBar sizes itself from the tallest child's minimum height,
+            # and Krita's squeezed text labels ask for 26px although they draw
+            # ~11px of text. Cap those, not the bar, so nothing is clipped.
+            for child in bar.findChildren(QWidget):
+                try:
+                    name = child.objectName()
+                    kind = child.metaObject().className()
+                    if name in ("statsBarStatusLabel", "statsBarProfileLabel") \
+                            or kind in ("KisProgressWidget", "KoProgressBar"):
+                        child.setMaximumHeight(18)
+                except (RuntimeError, AttributeError):
+                    continue
         except (RuntimeError, AttributeError):
             pass
 
@@ -290,7 +276,6 @@ class Redesign(Extension):
         statusBar = qwin.statusBar()
         if statusBar:
             self._compactStatusBar(statusBar)
-            QTimer.singleShot(2500, lambda b=statusBar: self._dumpStatusBar(b))
         if statusBar and (self.statusTimeLabel is None
                           or isDeleted(self.statusTimeLabel)
                           or self._status_parent_id != id(qwin)):
