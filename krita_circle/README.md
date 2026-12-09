@@ -13,6 +13,12 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.36（状态栏高度探针）
+
+- 临时：启动 2.5 秒后把状态栏每个子控件的 class/height/sizeHint/minimumSizeHint/
+  maximumHeight 写入 `%TEMP%\circle_bar.txt`，用来确认到底是谁撑高了底栏。
+  下一版移除。
+
 ## 1.3.35（去掉状态栏自带的布局边距）
 
 - 1.3.34 去掉高度上限后底栏反而变成 31px：多出来的是 QStatusBar 自己的
