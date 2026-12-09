@@ -13,6 +13,15 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.30（重新启用与状态栏修复）
+
+- 修复在插件管理器里关掉再启用后报
+  `AttributeError: 'Redesign' object has no attribute 'usesCanvasSync'`：
+  读取设置的逻辑拆成 `_loadSettings()`，`createActions()` 也会调用它，
+  不再依赖 `setup()` 先被调用。
+- 状态栏恢复画布旋转控件：此前 QSS 给 `KisAngleSelector` 设了
+  `max-width/height: 0`，把它压成了零尺寸。
+
 ## 1.3.29（英文文档）
 
 - 新增英文手册 `Manual.en.html` 与英文 README `README.en.md`。

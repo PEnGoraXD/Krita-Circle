@@ -49,6 +49,7 @@ class Redesign(Extension):
     usesThinDocumentTabs = False
     usesNuToolbox = False
     usesNuToolOptions = False
+    usesCanvasSync = True
     ntTB = None
     ntTO = None
     timer = None
@@ -74,20 +75,37 @@ class Redesign(Extension):
 
     # ------------------------------------------------------------------ setup
     def setup(self):
-        if Application.readSetting("Redesign", "usesFlatTheme", "true") == "true":
-            self.usesFlatTheme = True
+        self._loadSettings()
 
-        if Application.readSetting("Redesign", "usesBorderlessToolbar", "true") == "true":
-            self.usesBorderlessToolbar = True
+        self._style_timer = QTimer(self)
+        self._style_timer.setSingleShot(True)
+        self._style_timer.timeout.connect(self._applyDeferredStyle)
 
-        if Application.readSetting("Redesign", "usesThinDocumentTabs", "true") == "true":
-            self.usesThinDocumentTabs = True
+        app = QApplication.instance()
+        if app is not None:
+            try:
+                app.paletteChanged.connect(self._onPaletteChanged)
+            except (AttributeError, TypeError):
+                pass
 
-        if Application.readSetting("Redesign", "usesNuToolbox", "true") == "true":
-            self.usesNuToolbox = True
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.updateDocEditTime)
+        self.timer.start(STATUS_REFRESH_MS)
 
-        if Application.readSetting("Redesign", "usesNuToolOptions", "true") == "true":
-            self.usesNuToolOptions = True
+    def _loadSettings(self):
+        """Read settings and prepare the palette. Safe to call twice."""
+        # Assign unconditionally: a re-enable must also pick up a switch that
+        # the user turned *off*, not just the ones turned on.
+        self.usesFlatTheme = Application.readSetting(
+            "Redesign", "usesFlatTheme", "true") == "true"
+        self.usesBorderlessToolbar = Application.readSetting(
+            "Redesign", "usesBorderlessToolbar", "true") == "true"
+        self.usesThinDocumentTabs = Application.readSetting(
+            "Redesign", "usesThinDocumentTabs", "true") == "true"
+        self.usesNuToolbox = Application.readSetting(
+            "Redesign", "usesNuToolbox", "true") == "true"
+        self.usesNuToolOptions = Application.readSetting(
+            "Redesign", "usesNuToolOptions", "true") == "true"
 
         self.usesCanvasSync = Application.readSetting("Redesign", "usesCanvasSync", "true") == "true"
         self.hideDockerTitleBars = Application.readSetting("Redesign", "hideDockerTitleBars", "false") == "true"
@@ -116,20 +134,6 @@ class Redesign(Extension):
             rounded_rows=rounded_rows,
         )
 
-        self._style_timer = QTimer(self)
-        self._style_timer.setSingleShot(True)
-        self._style_timer.timeout.connect(self._applyDeferredStyle)
-
-        app = QApplication.instance()
-        if app is not None:
-            try:
-                app.paletteChanged.connect(self._onPaletteChanged)
-            except (AttributeError, TypeError):
-                pass
-
-        self.timer = QTimer(self)
-        self.timer.timeout.connect(self.updateDocEditTime)
-        self.timer.start(STATUS_REFRESH_MS)
 
     def cleanup(self):
         self._detachRoundedRows()
@@ -231,6 +235,7 @@ class Redesign(Extension):
             return None
 
     def createActions(self, window):
+        self._loadSettings()
         try:
             qwin = window.qwindow()
         except (RuntimeError, AttributeError):
