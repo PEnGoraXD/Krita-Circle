@@ -10,6 +10,18 @@ never takes over the application palette.
 **Since v1.2.0 the plugin no longer forces a palette**: it reads the active Krita theme and
 follows it. Any `.colors` scheme works, including Krita's own dark and light themes.
 
+## Screenshots
+
+Same document, same stock Krita theme, with and without the plugin:
+
+| Krita as shipped | With Circle |
+| :---: | :---: |
+| <img src="docs/screenshots/krita-default.png" width="430"> | <img src="docs/screenshots/circle.png" width="430"> |
+
+Left is a fresh Krita install. On the right, Circle adds the `Circle` menu, rounds the panels
+to the theme's own colours, hides the docker title bars, softens the toolbar controls and
+tightens the status bar.
+
 ## Features
 
 - **Follows the Krita theme** — background, accent and text colours are read from the current

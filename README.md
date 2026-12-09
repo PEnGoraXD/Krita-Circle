@@ -10,6 +10,17 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 界面预览
+
+同一个文档、同一套 Krita 默认主题，装插件前后各截一张：
+
+| 原版 Krita | 启用 Circle |
+| :---: | :---: |
+| <img src="docs/screenshots/krita-default.png" width="430"> | <img src="docs/screenshots/circle.png" width="430"> |
+
+左边是刚装好的 Krita。右边启用 Circle 后，菜单栏多出 `Circle`，面板改成跟随主题的圆角，
+Docker 标题栏收起，工具条控件变圆润，状态栏也压得更紧凑。
+
 ## 功能特性
 
 - **跟随 Krita 主题**：插件从 Krita 当前调色板读取背景、强调色与文字色，
