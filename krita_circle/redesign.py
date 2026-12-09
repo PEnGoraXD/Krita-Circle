@@ -152,13 +152,20 @@ class Redesign(Extension):
                 pass
 
     # -------------------------------------------------------------- status bar
-    def _compactStatusBar(self, bar):
-        """Strip the margins QStatusBar adds around its children.
+    # QStatusBar::reformat() always adds 3px above and 2px below its row, so a
+    # 23px bar leaves 18px for the row itself.
+    STATUS_BAR_HEIGHT = 23
+    STATUS_ROW_HEIGHT = 18
 
-        The bar is sized by its tallest child (the rotation widget), so every
-        pixel of layout margin around it is pure height. Nothing is capped
-        here, so text can never be clipped.
+    def _compactStatusBar(self, bar):
+        """Pin the bar to 23px and make every child fit in the 18px row.
+
+        Capping the bar alone clips whatever is taller than the row, so the
+        children are capped as well: Krita's squeezed labels report a 26px
+        minimum while drawing ~11px of text, and the rotation gauge pins
+        itself to 21px.
         """
+        row = self.STATUS_ROW_HEIGHT
         try:
             bar.setContentsMargins(0, 0, 0, 0)
             bar.setSizeGripEnabled(False)
@@ -166,18 +173,19 @@ class Redesign(Extension):
             if layout is not None:
                 layout.setContentsMargins(0, 0, 0, 0)
                 layout.setSpacing(6)
-            # QStatusBar sizes itself from the tallest child's minimum height,
-            # and Krita's squeezed text labels ask for 26px although they draw
-            # ~11px of text. Cap those, not the bar, so nothing is clipped.
             for child in bar.findChildren(QWidget):
                 try:
                     name = child.objectName()
                     kind = child.metaObject().className()
                     if name in ("statsBarStatusLabel", "statsBarProfileLabel") \
-                            or kind in ("KisProgressWidget", "KoProgressBar"):
-                        child.setMaximumHeight(18)
+                            or kind in ("KisProgressWidget", "KoProgressBar") \
+                            or kind in ("KisAngleGauge", "KisAngleSelectorSpinBox",
+                                        "QToolButton", "QPushButton"):
+                        child.setMinimumHeight(0)
+                        child.setMaximumHeight(row)
                 except (RuntimeError, AttributeError):
                     continue
+            bar.setMaximumHeight(self.STATUS_BAR_HEIGHT)
         except (RuntimeError, AttributeError):
             pass
 

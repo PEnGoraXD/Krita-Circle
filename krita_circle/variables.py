@@ -952,6 +952,12 @@ def buildFlatTheme():
             padding: 0px 4px;
             border: none;
         }}
+        QStatusBar KSqueezedTextLabel {{
+            font-size: 9px;
+            margin: 0px;
+            padding: 0px 4px;
+            border: none;
+        }}
         QStatusBar KisAngleSelector, QStatusBar KisAngleGauge, QStatusBar QDial {{
             font-size: 10px;
             min-height: 18px;

@@ -13,6 +13,15 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.38（23px 硬上限 + 中间标签改用 9px）
+
+- 回到 1.3.32 那种「直接限高」：`setMaximumHeight(23)`。
+- 但这次先把子控件一起截到 18px（状态栏行高），所以不会再裁到旋转表盘：
+  `KisAngleGauge` 的 `setMinimumHeight(21)` 被解除，与 QToolButton、
+  两个 squeezed label 统一按行高处理。
+- 「RGB/透明度… / sRGB-elle…」两个标签字号改为 9px，18px 行高下不再裁字。
+- 旋转表盘保持可见，不再隐藏。
+
 ## 1.3.37（按实测数据压缩底栏）
 
 - 实测：状态栏高度 = 最高子控件的 `min(smartMinSize, maximumHeight)` + 5px
