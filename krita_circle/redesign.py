@@ -152,10 +152,11 @@ class Redesign(Extension):
                 pass
 
     # -------------------------------------------------------------- status bar
-    # QStatusBar::reformat() always adds 3px above and 2px below its row, so a
-    # 23px bar leaves 18px for the row itself.
-    STATUS_BAR_HEIGHT = 23
-    STATUS_ROW_HEIGHT = 18
+    # QStatusBar::reformat() always adds 3px above and 2px below its row.
+    # 18px was too tight for Krita's default status font (the descenders of
+    # "g", "度" were cut), so the row gets 20px.
+    STATUS_BAR_HEIGHT = 25
+    STATUS_ROW_HEIGHT = 20
 
     def _compactStatusBar(self, bar):
         """Pin the bar to 23px and make every child fit in the 18px row.
