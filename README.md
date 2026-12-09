@@ -13,6 +13,13 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.33（底栏裁切修复 + 启动计时）
+
+- 23px 时状态栏中部的文字被裁掉约 3px，上限回到 `fontMetrics().height() + 8`
+  （默认字号下 25px）。
+- 临时加入启动计时：写入 `%TEMP%\circle_startup.log`，用于定位启动慢的来源，
+  下一版移除。
+
 ## 1.3.32（底栏再收紧 4px）
 
 - 状态栏上限从 `fontMetrics().height() + 10` 收到 `+ 6`，默认字号下从 27px 降到 23px 左右。

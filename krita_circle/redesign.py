@@ -31,7 +31,22 @@ from .settings_dialog import MorandiSettingsDialog
 from .slider_fix import SliderRounder
 from .layer_rows import RoundedRowDelegate
 import xml.etree.ElementTree as ET
+import os
+import time
 import weakref
+
+# Temporary: startup profiling. Removed before the next release.
+_T0 = time.perf_counter()
+
+
+def _timing(message):
+    try:
+        path = os.path.join(os.environ.get("TEMP", "."), "circle_startup.log")
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("%.3fs %s\n" % (time.perf_counter() - _T0, message))
+    except OSError:
+        pass
+
 
 # Delay before the (expensive) application-wide stylesheet is installed, so
 # Krita can show its main window first instead of blocking start-up.
@@ -40,6 +55,8 @@ STYLE_DELAY_MS = 90
 STYLE_DEBOUNCE_MS = 150
 # Reading documentInfo() serialises XML; once per second was needlessly hot.
 STATUS_REFRESH_MS = 10000
+
+_timing("module imported")
 
 
 class Redesign(Extension):
@@ -75,6 +92,7 @@ class Redesign(Extension):
 
     # ------------------------------------------------------------------ setup
     def setup(self):
+        _timing("setup start")
         self._loadSettings()
 
         self._style_timer = QTimer(self)
@@ -91,6 +109,7 @@ class Redesign(Extension):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.updateDocEditTime)
         self.timer.start(STATUS_REFRESH_MS)
+        _timing("setup done")
 
     def _loadSettings(self):
         """Read settings and prepare the palette. Safe to call twice."""
@@ -162,7 +181,7 @@ class Redesign(Extension):
             metrics = bar.fontMetrics()
             # +6 keeps a 1px breathing room around the tallest child (the
             # rotation widget) at the default font size.
-            bar.setMaximumHeight(metrics.height() + 6)
+            bar.setMaximumHeight(metrics.height() + 8)
         except (RuntimeError, AttributeError):
             pass
 
@@ -250,6 +269,7 @@ class Redesign(Extension):
             return None
 
     def createActions(self, window):
+        _timing("createActions start")
         self._loadSettings()
         try:
             qwin = window.qwindow()
@@ -340,6 +360,7 @@ class Redesign(Extension):
         # Defer both the stylesheet and the slider masks: they are the two
         # expensive parts and must not block Krita's first paint.  Both look
         # the live main window up again when they run.
+        _timing("createActions done")
         QTimer.singleShot(STYLE_DELAY_MS, self._applyInitialStyle)
         QTimer.singleShot(STYLE_DELAY_MS + 60, self._installSliderRounding)
 
@@ -424,7 +445,9 @@ class Redesign(Extension):
             return
         self._style_retries = 0
         variables.load_theme_from_palette()
+        _started = time.perf_counter()
         self.rebuildStyleSheet(qwin)
+        _timing("initial stylesheet %.0f ms" % ((time.perf_counter() - _started) * 1000))
         try:
             self._tuneStatusBar(qwin.statusBar())
         except (RuntimeError, AttributeError):
@@ -443,7 +466,9 @@ class Redesign(Extension):
         if self._slider_rounder is None:
             self._slider_rounder = SliderRounder(self)
 
+        _started = time.perf_counter()
         self._scanWindowSliders(qwin)
+        _timing("slider scan %.0f ms" % ((time.perf_counter() - _started) * 1000))
 
         # Dockers and workspaces can create their sliders slightly later.
         QTimer.singleShot(1200, self._rescanMainWindow)
