@@ -947,7 +947,7 @@ def buildFlatTheme():
         }}
         QStatusBar::item {{ border: none; }}
         QStatusBar QLabel, QStatusBar QPushButton, QStatusBar QToolButton {{
-            font-size: 11px;
+            font-size: 10px;
             margin: 0px;
             padding: 0px 4px;
             border: none;
