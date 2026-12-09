@@ -4,11 +4,8 @@
 
 English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [Manual.en.html](Manual.en.html)
 
-> **本仓库是 [Krita Morandi UI](https://github.com/LanRhyme/Krita-MorandiUI)
-> 的非官方分支。** 上游最后一次提交为 2026-08-03；提交的
-> [issue #1](https://github.com/LanRhyme/Krita-MorandiUI/issues/1)（2026-09-28）
-> 至今没有回应，作者也在其 QQ 群表示不再维护 Krita。
-> 因此本分支独立维护，基线为上游 **v1.1.2**，版本号自 v1.3.x 起为独立版本线。
+> 本仓库是 [Krita Morandi UI](https://github.com/LanRhyme/Krita-MorandiUI) 的非官方分支，
+> 基于上游 **v1.1.2**。
 
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
@@ -324,7 +321,7 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 本项目以 GNU General Public License version 3（或更新版本）发布，完整许可
 见 `LICENSE`。
 
-## 功能参考（仅参考行为，未复用其代码）
+## 功能参考
 
 下面两项功能在 Circle 中按 Qt 的公开接口独立实现，行为灵感来自其他插件：
 

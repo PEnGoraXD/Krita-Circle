@@ -3,13 +3,9 @@
 A rounded, flat UI redesign for Krita. Colours follow the active Krita theme; the plugin
 never takes over the application palette.
 
-> **This repository is an unofficial fork of
-> [Krita Morandi UI](https://github.com/LanRhyme/Krita-MorandiUI).**
-> The upstream last commit is 2026-08-03, the
-> [issue #1](https://github.com/LanRhyme/Krita-MorandiUI/issues/1) opened on 2026-09-28 has
-> never been answered, and the author has said in their QQ group that they stopped
-> maintaining it. This branch is therefore maintained independently, based on upstream
-> **v1.1.2**; its versions form their own line from v1.3.x.
+> An unofficial fork of
+> [Krita Morandi UI](https://github.com/LanRhyme/Krita-MorandiUI), based on upstream
+> **v1.1.2**.
 
 **Since v1.2.0 the plugin no longer forces a palette**: it reads the active Krita theme and
 follows it. Any `.colors` scheme works, including Krita's own dark and light themes.
