@@ -1,6 +1,6 @@
 # Krita Circle
 
-一款独立的 Krita 圆角 UI 主题插件（基于 Krita UI Redesign 重做）。
+一款 Krita 圆角 UI 主题插件。
 
 English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [Manual.en.html](Manual.en.html)
 
