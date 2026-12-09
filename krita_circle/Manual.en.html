@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krita Circle 1.3.29 Manual</title>
+<style>
+    body { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+           line-height: 1.65; margin: 18px 22px 28px 22px; }
+    h1 { font-size: 21px; margin: 0 0 2px 0; }
+    h2 { font-size: 15px; margin: 20px 0 6px 0; }
+    h3 { font-size: 13px; margin: 14px 0 4px 0; }
+    p, li { font-size: 13px; }
+    code { background: rgba(128,128,128,.18); padding: 1px 4px; border-radius: 3px; }
+    table { border-collapse: collapse; margin: 8px 0; }
+    th, td { border: 1px solid rgba(128,128,128,.35); padding: 4px 9px;
+             vertical-align: top; font-size: 13px; }
+    th { background: rgba(128,128,128,.12); text-align: left; }
+    .note { border-left: 3px solid rgba(128,128,128,.55); padding: 2px 10px; margin: 10px 0; }
+    .muted { color: rgba(128,128,128,.95); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Krita Circle 1.3.29</h1>
+<p class="muted">A rounded, flat UI redesign for Krita that follows the active colour theme.</p>
+<p class="muted">中文版手册见 <code>Manual.html</code>。</p>
+
+<h2>What this is</h2>
+<p>Circle gives Krita a rounded, borderless, flat look without taking over the application
+palette: it reads the colours of whatever theme Krita is using, so light, dark and custom
+themes all work.</p>
+<ul>
+    <li>Rounded panels, flat menus and dockers, borderless toolbar, slim document tabs,
+        thin scrollbars.</li>
+    <li>Krita's custom-painted sliders (brush size, opacity, layer opacity) are clipped to
+        the same radius.</li>
+    <li>Optional rounded selection highlight in the layer list, following the layer's
+        colour label (experimental).</li>
+    <li>Optional: hide docker title bars, disable dock re-docking, floating toolbox,
+        floating tool options.</li>
+    <li>Total editing time in the status bar, refreshed every 10 seconds so large documents
+        stay responsive.</li>
+</ul>
+
+<h2>Installation</h2>
+
+<h3>Option 1 — import the zip</h3>
+<ol>
+    <li>Download the release zip (<code>Krita-Circle-v1.3.29.zip</code>).</li>
+    <li>In Krita: <strong>Tools &rarr; Scripts &rarr; Import Python Plugin from File&hellip;</strong>,
+        pick the zip and choose <em>Overwrite</em> if asked.</li>
+    <li>Restart Krita, then enable <strong>Krita Circle</strong> in
+        <strong>Settings &rarr; Configure Krita &rarr; Python Plugin Manager</strong>.</li>
+</ol>
+
+<h3>Option 2 — copy the files</h3>
+<ol>
+    <li>Copy the <code>krita_circle</code> folder and <code>krita_circle.desktop</code> into
+        Krita's <code>pykrita</code> directory:<br>
+        Windows: <code>%APPDATA%\krita\pykrita\</code><br>
+        Linux: <code>~/.local/share/krita/pykrita/</code></li>
+    <li>Restart Krita, enable <strong>Krita Circle</strong> in
+        <strong>Settings &rarr; Configure Krita &rarr; Python Plugin Manager</strong>,
+        then restart once more.</li>
+</ol>
+
+<h2>Three steps</h2>
+<ol>
+    <li>Once enabled, the interface follows the current Krita theme automatically.</li>
+    <li>Pick any colour scheme under <strong>Settings &rarr; Themes</strong>.</li>
+    <li>Fine-tune from the menu bar: <strong>Circle &rarr; 设置与外观微调&hellip;</strong>
+        (Settings &amp; appearance).</li>
+</ol>
+
+<h2>The Circle menu</h2>
+<p>Menu labels stay in Chinese; the table pairs each label with what it does.</p>
+<table>
+    <tr><th>Menu item</th><th>What it does</th></tr>
+    <tr><td>设置与外观微调&hellip;</td><td>Opens the settings window
+        (Appearance / Floating widgets / Advanced).</td></tr>
+    <tr><td>隐藏 Docker 标题栏</td><td>Hides the title bar of docked dockers for a cleaner
+        canvas. The Animation Timeline keeps its title bar, and floating dockers are
+        untouched.</td></tr>
+    <tr><td>允许 Docker 重新停靠</td><td>When off, a floating docker can no longer be
+        dragged back into a dock area, so it will not snap while you move it.</td></tr>
+    <tr><td>无边框工具栏</td><td>Removes the toolbar frame.</td></tr>
+    <tr><td>细长文档标签</td><td>Slimmer document tabs, for when many documents are open.</td></tr>
+    <tr><td>启用扁平外观</td><td>Master switch for the plugin stylesheet. Turned off,
+        Krita's default borders stay.</td></tr>
+    <tr><td>悬浮工具箱</td><td>Floating toolbox on the canvas (Nu Toolbox).</td></tr>
+    <tr><td>悬浮工具选项</td><td>Floating tool options on the canvas (Nu Tool Options).</td></tr>
+</table>
+
+<h2>Settings window</h2>
+
+<h3>Appearance</h3>
+<table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td>启用 Circle 扁平外观</td><td>Same switch as <em>启用扁平外观</em> in the menu.</td></tr>
+    <tr><td>无边框工具栏</td><td>Removes the toolbar frame.</td></tr>
+    <tr><td>细长文档标签页</td><td>Lowers the document tab height.</td></tr>
+    <tr><td>画布背景 / 围栏颜色自动同步</td><td>The canvas surround follows theme changes.</td></tr>
+    <tr><td>图层选中高亮圆角（实验）</td><td>Draws the layer selection with rounded corners.
+        Turn it off if another layer-panel plugin conflicts.</td></tr>
+    <tr><td>圆角弧度</td><td>0px sharp / 4px tight / 8px standard / 14px round &mdash; also sets
+        the slider clip radius.</td></tr>
+    <tr><td>滚动条规格</td><td>Slim 6px / Standard 8px / Large 12px / Hidden (0px).</td></tr>
+</table>
+
+<h3>Floating widgets</h3>
+<table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td>悬浮工具箱</td><td>Turns the toolbox into a floating layer on the canvas.</td></tr>
+    <tr><td>悬浮工具选项</td><td>Same for tool options; requires the tool options position
+        described below.</td></tr>
+    <tr><td>悬浮窗不透明度</td><td>40% &ndash; 100%, affects the two floating widgets only.</td></tr>
+</table>
+<p class="note"><strong>悬浮工具选项</strong> needs Krita to keep tool options in a docker:
+<strong>Settings &rarr; Configure Krita &rarr; General &rarr; Tools &rarr; Tool Options position</strong>
+must be <em>In docker</em>. Restart Krita after changing it.</p>
+
+<h3>Advanced</h3>
+<p><strong>自定义 QSS</strong> &mdash; extra rules appended after the generated stylesheet, for
+personal tweaks. A mistake here affects the interface directly; clear the box and press
+<em>Apply</em> to recover.</p>
+
+<h2>Colours</h2>
+<p>The plugin only <strong>reads</strong> colours from Krita's current theme. It never takes
+over the palette and ships <strong>no theme files</strong>.</p>
+<ul>
+    <li>Krita's built-in schemes (default, dark, light&hellip;) work as-is; the plugin follows
+        any switch.</li>
+    <li>For a custom scheme, put a <code>.colors</code> file into
+        <code>%APPDATA%\krita\color-schemes\</code>
+        (Linux: <code>~/.local/share/krita/color-schemes/</code>), restart Krita and pick it
+        under <strong>Settings &rarr; Themes</strong>.</li>
+</ul>
+
+<h2>Compatibility &amp; performance</h2>
+<ul>
+    <li>Krita 5.x (PyQt5) and 6.x (PyQt6); Windows, Linux and macOS.</li>
+    <li>The application stylesheet is installed after the main window appears, so start-up is
+        not blocked.</li>
+    <li>Editing time is read once every 10 seconds instead of parsing document XML every
+        second.</li>
+    <li>Style rebuilds are debounced, so switching themes does not cause a rebuild storm.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<table>
+    <tr><th>Symptom</th><th>Fix</th></tr>
+    <tr><td>Nothing changes at all</td><td>Check the plugin is enabled and Krita was restarted;
+        check <em>启用扁平外观</em> is on.</td></tr>
+    <tr><td>Theme changed but the UI did not</td><td>Restart Krita so the plugin re-reads the
+        palette; also confirm the intended scheme is selected.</td></tr>
+    <tr><td>No hover feedback in lists (shortcuts, layers)</td><td>Fixed in 1.3.24 &mdash;
+        update to the current release.</td></tr>
+    <tr><td>Two similar plugins in the plugin manager</td><td>An old copy is still installed;
+        delete its folder and <code>.desktop</code> file, then restart.</td></tr>
+    <tr><td><em>悬浮工具选项</em> does nothing</td><td>Set the tool options position to
+        <em>In docker</em> and restart Krita (see Floating widgets).</td></tr>
+    <tr><td>Misaligned elements or wrong colours</td><td>Clear the custom QSS on the Advanced
+        tab and apply; if it persists, compare with <em>启用扁平外观</em> off.</td></tr>
+</table>
+
+<h2>Uninstall &amp; reset</h2>
+<ul>
+    <li>Disable the plugin, or delete the <code>krita_circle</code> folder and
+        <code>krita_circle.desktop</code> from <code>pykrita</code>, then restart Krita.</li>
+    <li>Settings live in the <code>[Redesign]</code> group of <code>kritarc</code>. To reset
+        everything, quit Krita and delete that group.</li>
+</ul>
+
+<h2>Credits &amp; licence</h2>
+<p>Krita UI Redesign (Kapyia, Pedro Reis, Copyright &copy; 2020), then Krita Morandi UI
+   (LanRhyme); changes in this branch by PEnGora (Copyright &copy; 2026).</p>
+<p>Released under the GNU General Public License version 3 or later; the full text is in
+   <code>LICENSE</code>. This branch is an unofficial fork of Krita Morandi UI and is not
+   affiliated with the Krita project or its authors.</p>
+
+</body>
+</html>

@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
-Krita-*.zip
+*.pyo
+dist/
+*.zip

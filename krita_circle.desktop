@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=krita_circle
+X-Python-2-Compatible=false
+Name=Krita Circle
+Name[en]=Krita Circle
+Comment=Circle：Krita 圆角 UI 重设计（跟随 Krita 配色主题）
+Comment[en]=Circle: rounded, flat UI redesign for Krita that follows the active colour theme
+X-Krita-Manual=Manual.html

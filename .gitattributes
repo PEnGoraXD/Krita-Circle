@@ -1,0 +1,2 @@
+# Normalise every text file to LF so the plugin behaves the same on all platforms.
+* text=auto eol=lf

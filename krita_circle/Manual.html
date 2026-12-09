@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Krita Circle 1.3.29 手册</title>
+<style>
+    body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+           line-height: 1.65; margin: 18px 22px 28px 22px; }
+    h1 { font-size: 21px; margin: 0 0 2px 0; }
+    h2 { font-size: 15px; margin: 20px 0 6px 0; }
+    p, li { font-size: 13px; }
+    code { background: rgba(128,128,128,.18); padding: 1px 4px; border-radius: 3px; }
+    table { border-collapse: collapse; margin: 8px 0; }
+    th, td { border: 1px solid rgba(128,128,128,.35); padding: 4px 9px;
+             vertical-align: top; font-size: 13px; }
+    th { background: rgba(128,128,128,.12); text-align: left; }
+    .note { border-left: 3px solid rgba(128,128,128,.55); padding: 2px 10px; margin: 10px 0; }
+    .muted { color: rgba(128,128,128,.95); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Krita Circle 1.3.29</h1>
+<p class="muted">圆角、扁平的 Krita 界面重设计插件，颜色跟随 Krita 当前主题。</p>
+<p class="muted">English manual: <code>Manual.en.html</code></p>
+
+<h2>这是什么</h2>
+<p>Circle 把 Krita 的界面改成一套圆角、无边框的扁平外观，并且<strong>不接管软件调色板</strong>：
+它读取 Krita 当前主题的颜色，切到浅色、深色或任何自定义主题都会自动适配。</p>
+<ul>
+    <li>圆角面板、扁平菜单与 Docker、无边框工具栏、细长文档标签页、细滚动条。</li>
+    <li>自绘滑条（笔刷大小、不透明度、图层不透明度）按同一圆角裁切。</li>
+    <li>图层选中高亮可显示圆角，并跟随图层的颜色标记（实验特性）。</li>
+    <li>可选：隐藏 Docker 标题栏、禁止浮动 Docker 重新停靠、悬浮工具箱、悬浮工具选项。</li>
+    <li>状态栏显示总编辑时长，每 10 秒刷新一次，不拖慢大文档。</li>
+</ul>
+
+<h2>安装方式一</h2>
+<ol>
+    <li>下载压缩包（Release 页里的 <code>Krita-Circle-v1.3.29.zip</code>）。</li>
+    <li>工具 → 脚本 → 从本地文件中导入 Python 插件...</li>
+</ol>
+
+<h2>安装方式二</h2>
+<ol>
+    <li>把 <code>krita_circle</code> 文件夹和 <code>krita_circle.desktop</code> 放进 Krita 的
+        <code>pykrita</code> 目录：
+        <br>Windows：<code>%APPDATA%\krita\pykrita\</code>
+        <br>Linux：<code>~/.local/share/krita/pykrita/</code></li>
+    <li>重启 Krita，打开 <strong>设置 → 配置 Krita → Python 插件管理器</strong>，勾选
+        <strong>Krita Circle</strong>，再重启一次。</li>
+</ol>
+
+<h2>三步上手</h2>
+<ol>
+    <li>启用插件后，界面自动跟随 Krita 当前主题。</li>
+    <li>想要其他配色：<strong>设置 → 主题</strong> 里选。</li>
+    <li>想微调：菜单栏 <strong>Circle → 设置与外观微调...</strong>。</li>
+</ol>
+
+<h2>Circle 菜单</h2>
+<table>
+    <tr><th>菜单项</th><th>作用</th></tr>
+    <tr><td>设置与外观微调...</td><td>打开设置窗口（外观 / 悬浮部件 / 高级）。</td></tr>
+    <tr><td>隐藏 Docker 标题栏</td><td>隐藏已停靠 Docker 的标题栏，画面更干净；动画时间轴的标题栏会保留，
+        浮动状态的 Docker 也不受影响。</td></tr>
+    <tr><td>允许 Docker 重新停靠</td><td>关闭后，浮动出去的 Docker 不能再拖回停靠区，避免拖拽时误吸附。</td></tr>
+    <tr><td>无边框工具栏</td><td>去掉工具栏外框。</td></tr>
+    <tr><td>细长文档标签</td><td>降低文档标签页高度，多开时更省空间。</td></tr>
+    <tr><td>启用扁平外观</td><td>插件 QSS 的总开关，关掉后保留 Krita 默认边框。</td></tr>
+    <tr><td>悬浮工具箱</td><td>画布内浮动工具箱（Nu Toolbox）。</td></tr>
+    <tr><td>悬浮工具选项</td><td>画布内浮动工具选项（Nu Tool Options）。</td></tr>
+</table>
+
+<h2>设置窗口</h2>
+
+<h3>外观</h3>
+<table>
+    <tr><th>选项</th><th>说明</th></tr>
+    <tr><td>启用 Circle 扁平外观</td><td>与菜单里的「启用扁平外观」是同一个开关。</td></tr>
+    <tr><td>无边框工具栏</td><td>去掉工具栏外框。</td></tr>
+    <tr><td>细长文档标签页</td><td>降低标签页高度。</td></tr>
+    <tr><td>画布背景 / 围栏颜色自动同步</td><td>画布周围的背景色随主题变化一起更新。</td></tr>
+    <tr><td>图层选中高亮圆角（实验）</td><td>图层行的高亮画成圆角。若和其他图层面板插件冲突，可关掉。</td></tr>
+    <tr><td>圆角弧度</td><td>极简直角 (0px) / 紧凑小圆角 (4px) / 标准极简 (8px) / 柔和大圆角 (14px)，
+        同时决定滑条裁切半径。</td></tr>
+    <tr><td>滚动条规格</td><td>极细 Slim (6px) / 标准 Standard (8px) / 粗体 Large (12px) / 隐藏 Hidden (0px)。</td></tr>
+</table>
+
+<h3>悬浮部件</h3>
+<table>
+    <tr><th>选项</th><th>说明</th></tr>
+    <tr><td>悬浮工具箱</td><td>把工具箱变成画布上的浮层。</td></tr>
+    <tr><td>悬浮工具选项</td><td>把工具选项变成画布上的浮层；需要工具选项位置设为「停靠区内」，见下方说明。</td></tr>
+    <tr><td>悬浮窗不透明度</td><td>40% – 100%，只影响两个悬浮窗。</td></tr>
+</table>
+<p class="note">「悬浮工具选项」要求 Krita 把工具选项放在停靠区：
+<strong>设置 → 配置 Krita → 常规 → 工具 → 工具选项位置</strong> 选「停靠区内」，改完重启 Krita。</p>
+
+<h3>高级</h3>
+<p><strong>自定义 QSS</strong>：追加在插件生成样式之后的额外规则，用来做个人微调。写错会直接影响界面，
+清空后点「应用」即可恢复。</p>
+
+<h2>配色</h2>
+<p>插件<strong>只读取</strong> Krita 当前主题的颜色，不接管调色板，
+也<strong>不随包附带任何主题文件</strong>。</p>
+<ul>
+    <li>Krita 自带的主题（默认、深色、浅色等）直接可用，切换后插件界面自动跟随。</li>
+    <li>使用自定义配色：自行准备一个 <code>.colors</code> 文件放进
+        <code>%APPDATA%\krita\color-schemes\</code>（Linux：
+        <code>~/.local/share/krita/color-schemes/</code>），重启 Krita 后即可在
+        <strong>设置 → 主题</strong> 里选到。</li>
+</ul>
+
+<h2>兼容性与性能</h2>
+<ul>
+    <li>Krita 5.x（PyQt5）与 Krita 6.x（PyQt6）；Windows / Linux / macOS。</li>
+    <li>全局样式表延迟到主窗口出现后再安装，不阻塞启动。</li>
+    <li>状态栏编辑时长每 10 秒读取一次文档信息，不再每秒解析 XML。</li>
+    <li>样式在主题切换时做防抖重建，不会连续重刷。</li>
+</ul>
+
+<h2>故障排查</h2>
+<table>
+    <tr><th>现象</th><th>处理</th></tr>
+    <tr><td>界面完全没变化</td><td>确认插件已在插件管理器里启用并重启过 Krita；确认「启用扁平外观」是打开的。</td></tr>
+    <tr><td>换了主题但界面没变</td><td>Krita 切换主题后需要重启才能让插件完全重新读取；也确认选中的确实是目标主题。</td></tr>
+    <tr><td>快捷键设置等列表悬停没反馈</td><td>1.3.24 已修复交替行与选中行的悬停配色，升级到最新版本即可。</td></tr>
+    <tr><td>插件管理器里出现两个同类插件</td><td>旧的没删干净，删掉它的文件夹和 <code>.desktop</code> 后重启。</td></tr>
+    <tr><td>「悬浮工具选项」点了没反应</td><td>把工具选项位置改成「停靠区内」并重启 Krita（见「悬浮部件」一节的说明）。</td></tr>
+    <tr><td>界面元素错位或颜色异常</td><td>清空「高级」页的自定义 QSS 后应用；仍然异常可先关闭「启用扁平外观」对比。</td></tr>
+</table>
+
+<h2>卸载与恢复默认</h2>
+<ul>
+    <li>禁用插件，或直接删除 <code>pykrita</code> 下的 <code>krita_circle</code> 文件夹与
+        <code>krita_circle.desktop</code>，重启 Krita。</li>
+    <li>插件设置保存在 <code>kritarc</code> 的 <code>[Redesign]</code> 分组里。想彻底恢复默认，
+        退出 Krita 后删除该分组即可。</li>
+</ul>
+
+<h2>鸣谢与许可</h2>
+<p>Krita UI Redesign（Kapyia、Pedro Reis，Copyright &copy; 2020），
+   继而 Krita Morandi UI（LanRhyme）；本分支的修改由 PEnGora 完成
+   （Copyright &copy; 2026）。</p>
+<p>本程序以 GNU General Public License version 3（或更新版本）发布，完整许可见插件目录下的
+   <code>LICENSE</code>。本分支是 Krita Morandi UI 的非官方分支，与 Krita 项目及其作者无隶属关系。</p>
+
+</body>
+</html>
