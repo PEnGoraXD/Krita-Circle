@@ -13,6 +13,12 @@ English: [README.en.md](README.en.md) · 手册：[Manual.html](Manual.html) / [
 **v1.2.0 起：界面颜色不再由插件强行接管，而是读取 Krita 当前主题并自动跟随。**
 配色交给 Krita 主题系统：插件只读取当前主题，不随包附带 `.colors` 文件。
 
+## 1.3.43（图层组展开箭头恢复原生绘制）
+
+- 删除 `QTreeView::branch` 规则：一旦给 branch 写样式，Qt 的样式表引擎会
+  自己画展开箭头，结果比 Krita 原生的三角淡很多，且换主题也不改善。
+- 现在箭头回到 Krita 自身绘制，跟随主题的图标颜色。
+
 ## 1.3.42（代码审查修复）
 
 - `createActions` 里第二次调用 `window.qwindow()` 绕过了异常守卫，删掉重复调用。

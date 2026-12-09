@@ -965,10 +965,9 @@ def buildFlatTheme():
         border-radius: {r_lg}px;
         outline: none !important;
     }}
-    QTreeView::branch {{
-        background-color: transparent;
-        border: none !important;
-    }}
+    /* No QTreeView::branch rule on purpose: styling the branch makes Qt's
+       style sheet engine paint the expander itself, which came out much
+       fainter than Krita's native triangle. */
     KisResourceItemListView::item, QListView::item, QListWidget::item, QTableView::item, KisNodeView::item, QTreeView::item, QTreeWidget::item {{
         border-radius: {r}px;
         padding: 4px;
